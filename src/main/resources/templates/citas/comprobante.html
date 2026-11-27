@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Comprobante - R.Q.R. Automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div th:replace="~{fragmentos :: barra(${activo})}"></div>
+<main class="contenedor">
+    <nav class="ruta" th:if="${session.usuarioSesion.perfil == 'ADMINISTRADOR'}">
+        <a th:href="@{/admin}">Inicio</a> &rsaquo; <a th:href="@{/citas}">Citas</a> &rsaquo;
+        <span th:text="'Comprobante ' + ${comprobante.numeroCompleto}">Comprobante</span></nav>
+
+    <div class="alerta ok noprint" th:if="${mensaje}" th:text="${mensaje}"></div>
+
+    <div class="doc" id="comprobante">
+        <div class="doc-cab">
+            <div>
+                <img class="doc-logo" th:src="@{/img/logo-rqr.png}" alt="R.Q.R. Automotriz">
+                <strong th:text="${empresa.razon}">R.Q.R. AUTOMOTRIZ</strong><br>
+                <span th:text="${empresa.direccion}">Lima, Perú</span>
+            </div>
+            <div class="doc-caja">
+                <span th:text="'RUC: ' + ${empresa.ruc}">RUC</span>
+                <strong th:text="${comprobante.nombreTipo}">BOLETA DE VENTA</strong>
+                <span th:text="${comprobante.numeroCompleto}">B001-00000001</span>
+            </div>
+        </div>
+
+        <table class="doc-datos">
+            <tbody>
+            <tr><th>Fecha de emisión</th><td th:text="${#temporals.format(comprobante.fechaEmision, 'dd/MM/yyyy HH:mm')}"></td></tr>
+            <tr><th th:text="${comprobante.factura} ? 'Razón social' : 'Cliente'">Cliente</th><td th:text="${comprobante.nombreCliente}"></td></tr>
+            <tr><th th:text="${comprobante.etiquetaDocumento}">DNI</th><td th:text="${comprobante.docCliente}"></td></tr>
+            <tr th:if="${comprobante.direccionCliente != null}"><th>Dirección</th><td th:text="${comprobante.direccionCliente}"></td></tr>
+            <tr><th>Vehículo</th><td th:text="${comprobante.cita.vehiculo.descripcion}"></td></tr>
+            </tbody>
+        </table>
+
+        <table class="doc-detalle">
+            <thead><tr><th>Descripción</th><th>Cant.</th><th>P. unitario</th><th>Importe</th></tr></thead>
+            <tbody>
+            <tr>
+                <td th:text="${comprobante.cita.servicio.nombre}">Servicio</td>
+                <td>1</td>
+                <td th:text="'S/ ' + ${#numbers.formatDecimal(comprobante.total, 1, 'COMMA', 2, 'POINT')}"></td>
+                <td th:text="'S/ ' + ${#numbers.formatDecimal(comprobante.total, 1, 'COMMA', 2, 'POINT')}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <table class="doc-totales">
+            <tbody>
+            <tr><th>Operación gravada</th><td th:text="'S/ ' + ${#numbers.formatDecimal(comprobante.subtotal, 1, 'COMMA', 2, 'POINT')}"></td></tr>
+            <tr><th>IGV (18 %)</th><td th:text="'S/ ' + ${#numbers.formatDecimal(comprobante.igv, 1, 'COMMA', 2, 'POINT')}"></td></tr>
+            <tr class="doc-total"><th>TOTAL</th><td th:text="'S/ ' + ${#numbers.formatDecimal(comprobante.total, 1, 'COMMA', 2, 'POINT')}"></td></tr>
+            </tbody>
+        </table>
+
+        <p class="doc-letras"><strong>SON:</strong> <span th:text="${enLetras}">CIENTO VEINTE CON 00/100 SOLES</span></p>
+        <p class="doc-pago">Medio de pago: <strong th:text="${comprobante.metodoPago}">EFECTIVO</strong>
+            <span th:if="${comprobante.metodoPago == 'EFECTIVO'}"
+                  th:text="' — Recibido: S/ ' + ${#numbers.formatDecimal(comprobante.montoRecibido, 1, 'COMMA', 2, 'POINT')} + ' — Vuelto: S/ ' + ${#numbers.formatDecimal(comprobante.vuelto, 1, 'COMMA', 2, 'POINT')}"></span></p>
+        <p class="doc-pie" th:text="'Emitido por: ' + ${comprobante.emitidoPor}">Emitido por</p>
+    </div>
+
+    <div class="acciones noprint" style="max-width:820px;margin:18px auto 0 auto">
+        <a class="btn principal" th:href="@{${pdfUrl}}" target="_blank">Descargar PDF</a>
+        <button class="btn" type="button" onclick="window.print()">Imprimir</button>
+        <a class="btn" th:href="@{${volverUrl}}" th:text="${volverTexto}">Volver</a>
+    </div>
+</main>
+</body>
+</html>

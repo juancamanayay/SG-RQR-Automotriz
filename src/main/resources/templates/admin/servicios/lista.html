@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Servicios - R.Q.R. Automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div th:replace="~{fragmentos :: barra('servicios')}"></div>
+<main class="contenedor">
+    <div class="cabecera">
+        <div>
+            <h1>Servicios</h1>
+            <p class="sub" style="margin:0">Catálogo que ven los clientes en el sitio web</p>
+        </div>
+        <div class="barra-acc">
+            <a class="btn" th:href="@{/admin}">Volver al panel</a>
+            <a class="btn principal" th:href="@{/admin/servicios/nuevo}">+ Nuevo servicio</a>
+        </div>
+    </div>
+
+    <div class="alerta ok" th:if="${mensaje}" th:text="${mensaje}"></div>
+    <div class="alerta mal" th:if="${error}" th:text="${error}"></div>
+
+    <div class="tarjeta tabla-scroll">
+        <table>
+            <thead>
+            <tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Precio (S/)</th><th>Duración</th><th>Acciones</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="s : ${servicios}">
+                <td th:text="${s.idServicio}"></td>
+                <td th:text="${s.nombre}"></td>
+                <td th:text="${s.descripcion}"></td>
+                <td th:text="${s.precio != null} ? ${#numbers.formatDecimal(s.precio, 1, 2)} : '-'"></td>
+                <td th:text="${s.duracionMin != null} ? ${s.duracionMin} + ' min' : '-'"></td>
+                <td>
+                    <a class="btn chico" th:href="@{/admin/servicios/{id}/editar(id=${s.idServicio})}">Editar</a>
+                    <form class="en-linea" method="post" th:action="@{/admin/servicios/{id}/eliminar(id=${s.idServicio})}"
+                          onsubmit="return confirm('¿Eliminar este servicio?');">
+                        <button class="btn chico peligro" type="submit">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(servicios)}"><td class="vacio" colspan="6">Aún no hay servicios registrados.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ventas - R.Q.R. Automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div th:replace="~{fragmentos :: barra('ventas')}"></div>
+<main class="contenedor">
+    <nav class="ruta"><a th:href="@{/admin}">Inicio</a> &rsaquo; <span>Ventas</span></nav>
+    <div class="cabecera">
+        <div>
+            <h1>Ventas</h1>
+            <p class="sub" style="margin:0">Comprobantes emitidos, del más reciente al más antiguo</p>
+        </div>
+        <a class="btn" th:href="@{/admin}">Volver al panel</a>
+    </div>
+
+    <div class="rejilla" style="margin-bottom:18px">
+        <div class="tarjeta modulo">
+            <span class="numero" th:text="'S/ ' + ${#numbers.formatDecimal(totalVendido, 1, 'COMMA', 2, 'POINT')}">S/ 0.00</span>
+            <strong>Total vendido</strong>
+            <span class="sub" th:text="${#lists.size(ventas)} + ' comprobante(s) emitido(s)'"></span>
+        </div>
+    </div>
+
+    <div class="tarjeta tabla-scroll">
+        <table>
+            <thead>
+            <tr><th>N.° comprobante</th><th>Fecha</th><th>Cliente</th><th>Documento</th><th>Servicio</th><th>Pago</th><th>Total</th><th>Acciones</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="v : ${ventas}">
+                <td th:text="${v.numeroCompleto}"></td>
+                <td th:text="${#temporals.format(v.fechaEmision, 'dd/MM/yyyy HH:mm')}"></td>
+                <td th:text="${v.nombreCliente}"></td>
+                <td th:text="${v.etiquetaDocumento} + ' ' + ${v.docCliente}"></td>
+                <td th:text="${v.cita.servicio.nombre}"></td>
+                <td th:text="${v.metodoPago}"></td>
+                <td th:text="'S/ ' + ${#numbers.formatDecimal(v.total, 1, 'COMMA', 2, 'POINT')}"></td>
+                <td>
+                    <a class="btn chico" th:href="@{/citas/{id}/comprobante(id=${v.cita.idCita})}">Ver</a>
+                    <a class="btn chico" th:href="@{/citas/{id}/comprobante/pdf(id=${v.cita.idCita})}" target="_blank">PDF</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(ventas)}"><td class="vacio" colspan="8">Aún no hay ventas registradas. Cobra una cita ATENDIDA desde Citas.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

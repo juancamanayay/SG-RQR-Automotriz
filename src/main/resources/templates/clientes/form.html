@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cliente - R.Q.R. Automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div th:replace="~{fragmentos :: barra('clientes')}"></div>
+<main class="contenedor">
+    <h1 th:text="${cliente.idCliente == null} ? 'Registrar nuevo cliente' : 'Editar cliente'">Cliente</h1>
+    <p class="sub">Los campos con validación se revisan en el servidor.</p>
+
+    <div class="alerta ok" th:if="${mensaje}" th:text="${mensaje}"></div>
+    <div class="alerta mal" th:if="${error}" th:text="${error}"></div>
+
+    <div class="tarjeta">
+        <form class="formulario" method="post" th:action="@{/clientes}" th:object="${cliente}">
+            <input type="hidden" th:field="*{idCliente}">
+            <div class="campo">
+                <label for="nombre">Nombre completo</label>
+                <input id="nombre" type="text" th:field="*{nombre}" maxlength="100">
+                <div class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
+            </div>
+            <div class="campo">
+                <label for="telefono">Teléfono</label>
+                <input id="telefono" type="text" th:field="*{telefono}" maxlength="20">
+                <div class="error" th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}"></div>
+            </div>
+            <div class="campo">
+                <label for="email">Correo electrónico</label>
+                <input id="email" type="text" th:field="*{email}" maxlength="120">
+                <div class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+            </div>
+            <div class="campo">
+                <label for="idCiudad">Ciudad</label>
+                <select id="idCiudad" th:field="*{idCiudad}">
+                    <option value="">-- Selecciona --</option>
+                    <option th:each="ci : ${listaCiudades}" th:value="${ci.idCiudad}" th:text="${ci.nombre}"></option>
+                </select>
+                <div class="error" th:if="${#fields.hasErrors('idCiudad')}" th:errors="*{idCiudad}"></div>
+            </div>
+            <div class="acciones">
+                <button class="btn principal" type="submit">Guardar</button>
+                <a class="btn" th:href="@{/clientes}">Volver a la lista</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="seccion" th:if="${cliente.idCliente != null}">
+        <h2>Vehículos del cliente</h2>
+        <div class="tarjeta">
+            <table>
+                <thead><tr><th>Placa</th><th>Marca</th><th>Modelo</th></tr></thead>
+                <tbody>
+                <tr th:each="v : ${vehiculos}">
+                    <td th:text="${v.placa}"></td>
+                    <td th:text="${v.marca}"></td>
+                    <td th:text="${v.modelo}"></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(vehiculos)}"><td class="vacio" colspan="3">Este cliente aún no tiene vehículos.</td></tr>
+                </tbody>
+            </table>
+            <form class="fila-veh" method="post" th:action="@{/clientes/{id}/vehiculos(id=${cliente.idCliente})}">
+                <div class="campo"><label>Placa</label><input type="text" name="placa" maxlength="10" required></div>
+                <div class="campo"><label>Marca</label><input type="text" name="marca" maxlength="50"></div>
+                <div class="campo"><label>Modelo</label><input type="text" name="modelo" maxlength="50"></div>
+                <button class="btn" type="submit">Agregar vehículo</button>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>

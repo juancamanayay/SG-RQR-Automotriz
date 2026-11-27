@@ -1,0 +1,38 @@
+/* Complementos del sitio público  */
+.nav-menu form{margin:0}
+.btn-salir{background:none;border:none;padding:0;cursor:pointer;font-family:inherit}
+.page-title{font-size:2.6rem;font-weight:800;line-height:1.1;margin-bottom:14px}
+.page-title .accent{color:var(--color-principal)}
+.serv-section{max-width:1200px;margin:0 auto;padding:10px 32px 50px}
+.serv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.serv-card{background:var(--color-gris-claro);border:1px solid #232326;border-radius:12px;padding:26px 22px;display:flex;flex-direction:column;gap:10px}
+.serv-card:hover{border-color:var(--color-principal)}
+.serv-card h3{font-size:1.15rem;font-weight:700;color:#fff;margin:0}
+.serv-card p{color:var(--color-texto-claro);font-size:.9rem;line-height:1.5;margin:0;flex:1}
+.serv-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--color-principal);font-weight:700;font-size:.9rem}
+.serv-card .btn-hero-primary{text-align:center;padding:10px 18px}
+.paso{width:34px;height:34px;border-radius:50%;background:var(--color-principal);color:var(--color-fondo);font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.centro{text-align:center;margin-top:28px}
+.cta-banda{max-width:1200px;margin:0 auto 50px;padding:30px 32px;background:var(--color-gris-claro);border:1px solid #3a2208;border-radius:14px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta-banda h2{font-size:1.4rem;font-weight:800;margin:0 0 6px}
+.cta-banda p{color:var(--color-texto-claro);margin:0}
+.cta-banda .hero-buttons{margin:0}
+.galeria-grid{max-width:1200px;margin:0 auto;padding:10px 32px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.foto{margin:0;min-height:240px;border-radius:12px;border:1px solid #232326;display:flex;align-items:flex-end;background-size:cover;background-position:center;background-color:var(--color-gris-claro);overflow:hidden}
+.foto figcaption{width:100%;display:flex;justify-content:space-between;gap:10px;padding:14px 16px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:.9rem}
+.foto figcaption span{color:var(--color-principal);font-weight:700}
+.f1{background-image:url(/img/galeria/1.jpg),linear-gradient(135deg,#3a1a08,#1b1b1e)}
+.f2{background-image:url(/img/galeria/2.jpg),linear-gradient(135deg,#1b1b1e,#3a1a08)}
+.f3{background-image:url(/img/galeria/3.jpg),linear-gradient(135deg,#2a2a30,#3a1a08)}
+.f4{background-image:url(/img/galeria/4.jpg),linear-gradient(135deg,#3a1a08,#2a2a30)}
+.f5{background-image:url(/img/galeria/5.jpg),linear-gradient(135deg,#1b1b1e,#4a2209)}
+.f6{background-image:url(/img/galeria/6.jpg),linear-gradient(135deg,#4a2209,#1b1b1e)}
+
+/* login y registro conectados a Spring */
+
+.invalid-feedback{display:block;color:#fca5a5;font-size:.82rem;margin-top:4px}
+.form-control.is-invalid,.form-select.is-invalid{border-color:#f87171}
+.alert{border-radius:8px;font-size:.9rem;padding:.7rem 1rem;margin-bottom:1rem}
+.form-select{background-color:#131316;color:#fff}
+.form-select option{background:#1b1b1e;color:#fff}
+@media(max-width:768px){.page-title{font-size:2rem}}

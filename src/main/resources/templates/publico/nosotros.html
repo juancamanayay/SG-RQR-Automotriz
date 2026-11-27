@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros — R.Q.R. Automotriz</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/styles1.css}">
+    <link rel="stylesheet" th:href="@{/css/web-extra.css}">
+</head>
+<body>
+<div th:replace="~{fragmentos :: navPublico('nosotros')}"></div>
+<main>
+<section class="hero-section">
+        <span class="hero-badge">QUIÉNES SOMOS</span>
+        <h1 class="page-title">TALLER DE <span class="accent">DETALLE AUTOMOTRIZ</span></h1>
+        <p class="hero-subtitle">R.Q.R. Automotriz es un taller especializado en detalle automotriz ubicado en Lima, Perú, con más de 14 años de experiencia en pulido de lunas, reparación de quiñes y desabollado PDR.</p>
+    </section>
+    <section class="define-section">
+        <span class="section-label">NUESTROS VALORES</span>
+        <h2 class="section-title">Lo que nos define</h2>
+        <div class="define-grid"><div class="define-card"><div class="define-icon">✓</div><h3>Garantía escrita</h3><p>Cada trabajo se entrega con garantía escrita sobre el servicio realizado.</p></div><div class="define-card"><div class="define-icon">▦</div><h3>Puntualidad</h3><p>Respetamos la hora de tu cita y los plazos acordados para la entrega.</p></div><div class="define-card"><div class="define-icon">★</div><h3>Calidad Premium</h3><p>Productos y técnicas certificadas para un acabado profesional en cada detalle.</p></div><div class="define-card"><div class="define-icon">◎</div><h3>Atención Personalizada</h3><p>Diagnóstico y seguimiento cercano de principio a fin para cada cliente.</p></div></div>
+    </section>
+    <section class="define-section">
+        <span class="section-label">A QUIÉN ATENDEMOS</span>
+        <h2 class="section-title">Particulares y empresas</h2>
+        <div class="define-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+            <div class="define-card"><div class="define-icon">◎</div><h3>Propietarios de vehículos</h3><p>Particulares de Lima Metropolitana que requieren pulido, reparación de quiñes o desabollado.</p></div>
+            <div class="define-card"><div class="define-icon">▦</div><h3>Empresas</h3><p>Flotas vehiculares, aseguradoras y concesionarias que requieren mantenimiento estético en volumen.</p></div>
+        </div>
+    </section>
+    <section class="hitos-section">
+        <span class="section-label">NUESTRA TRAYECTORIA</span>
+        <h2 class="section-title">Hitos que nos enorgullecen</h2>
+        <div class="hitos-grid">
+            <div><div class="stat-num">14+</div><div class="stat-label">Años en el mercado limeño</div></div>
+            <div><div class="stat-num">500+</div><div class="stat-label">Vehículos atendidos</div></div>
+            <div><div class="stat-num">100%</div><div class="stat-label">Trabajos con garantía escrita</div></div>
+        </div>
+    </section>
+</main>
+<div th:replace="~{fragmentos :: piePublico}"></div>
+</body>
+</html>

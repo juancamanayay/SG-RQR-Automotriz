@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cita - R.Q.R. Automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div th:replace="~{fragmentos :: barra('citas')}"></div>
+<main class="contenedor">
+    <h1 th:text="${cita.idCita == null} ? 'Registrar nueva cita' : 'Editar cita'">Cita</h1>
+    <p class="sub">Elige el cliente: el selector de vehículo muestra solo los vehículos de ese cliente.</p>
+
+    <div class="tarjeta">
+        <form class="formulario" method="post" th:action="@{/citas}" th:object="${cita}">
+            <input type="hidden" th:field="*{idCita}">
+
+            <div class="campo">
+                <label for="idCliente">Cliente</label>
+                <select id="idCliente" th:field="*{idCliente}">
+                    <option value="">-- Selecciona --</option>
+                    <option th:each="c : ${listaClientes}" th:value="${c.idCliente}"
+                            th:text="${c.idCliente + ' - ' + c.nombre}"></option>
+                </select>
+                <div class="error" th:if="${#fields.hasErrors('idCliente')}" th:errors="*{idCliente}"></div>
+            </div>
+
+            <div class="campo">
+                <label for="idVehiculo">Vehículo</label>
+                <select id="idVehiculo" th:field="*{idVehiculo}">
+                    <option value="">-- Selecciona --</option>
+                    <option th:each="v : ${listaVehiculos}" th:value="${v.idVehiculo}"
+                            th:attr="data-cliente=${v.cliente.idCliente}" th:text="${v.descripcion}"></option>
+                </select>
+                <div class="error" th:if="${#fields.hasErrors('idVehiculo')}" th:errors="*{idVehiculo}"></div>
+            </div>
+
+            <div class="campo">
+                <label for="idServicio">Servicio</label>
+                <select id="idServicio" th:field="*{idServicio}">
+                    <option value="">-- Selecciona --</option>
+                    <option th:each="s : ${listaServicios}" th:value="${s.idServicio}"
+                            th:text="${s.nombre + ' (S/ ' + s.precio + ')'}"></option>
+                </select>
+                <div class="error" th:if="${#fields.hasErrors('idServicio')}" th:errors="*{idServicio}"></div>
+            </div>
+
+            <div class="campo">
+                <label for="estado">Estado</label>
+                <select id="estado" th:field="*{estado}">
+                    <option th:each="e : ${estados}" th:value="${e.codigo}" th:text="${e.descripcion}"></option>
+                </select>
+                <div class="error" th:if="${#fields.hasErrors('estado')}" th:errors="*{estado}"></div>
+            </div>
+
+            <div class="campo">
+                <label for="fecha">Fecha</label>
+                <input id="fecha" type="date" th:field="*{fecha}">
+                <div class="error" th:if="${#fields.hasErrors('fecha')}" th:errors="*{fecha}"></div>
+            </div>
+
+            <div class="campo">
+                <label for="hora">Hora</label>
+                <input id="hora" type="time" th:field="*{hora}">
+                <div class="error" th:if="${#fields.hasErrors('hora')}" th:errors="*{hora}"></div>
+            </div>
+
+            <div class="acciones">
+                <button class="btn principal" type="submit">Guardar</button>
+                <a class="btn" th:href="@{/citas}">Volver a la lista</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+<script>
+    // muestra los vehículos del cliente seleccionado
+    (function () {
+        var cliente = document.getElementById('idCliente');
+        var vehiculo = document.getElementById('idVehiculo');
+        function filtrar(limpiar) {
+            var id = cliente.value;
+            Array.prototype.forEach.call(vehiculo.options, function (op) {
+                if (!op.value) { return; }
+                var visible = op.getAttribute('data-cliente') === id;
+                op.hidden = !visible;
+                op.disabled = !visible;
+            });
+            if (limpiar) { vehiculo.value = ''; }
+            var sel = vehiculo.options[vehiculo.selectedIndex];
+            if (sel && sel.value && sel.disabled) { vehiculo.value = ''; }
+        }
+        cliente.addEventListener('change', function () { filtrar(true); });
+        filtrar(false);
+    })();
+</script>
+</body>
+</html>

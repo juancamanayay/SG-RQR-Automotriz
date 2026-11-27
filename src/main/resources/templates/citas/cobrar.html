@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cobrar cita - R.Q.R. Automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div th:replace="~{fragmentos :: barra('citas')}"></div>
+<main class="contenedor">
+    <nav class="ruta"><a th:href="@{/admin}">Inicio</a> &rsaquo; <a th:href="@{/citas}">Citas</a> &rsaquo;
+        <span th:text="'Cobrar cita N.° ' + ${cita.idCita}">Cobrar cita</span></nav>
+    <h1>Cobrar cita</h1>
+    <p class="sub">Registra la venta, emite la boleta o factura y cierra la cita como ENTREGADA.</p>
+
+    <div class="cols2">
+        <div class="tarjeta">
+            <h2 style="margin-top:0">Resumen de la atención</h2>
+            <table>
+                <tbody>
+                <tr><th>Cliente</th><td th:text="${cita.cliente.nombre}"></td></tr>
+                <tr><th>Vehículo</th><td th:text="${cita.vehiculo.descripcion}"></td></tr>
+                <tr><th>Servicio</th><td th:text="${cita.servicio.nombre}"></td></tr>
+                <tr><th>Fecha</th><td th:text="${#temporals.format(cita.fecha, 'dd/MM/yyyy')} + ' ' + ${#temporals.format(cita.hora, 'HH:mm')}"></td></tr>
+                <tr><th>Operación gravada</th><td>S/ <span th:text="${#numbers.formatDecimal(montos.subtotal, 1, 'COMMA', 2, 'POINT')}"></span></td></tr>
+                <tr><th>IGV (18 %)</th><td>S/ <span th:text="${#numbers.formatDecimal(montos.igv, 1, 'COMMA', 2, 'POINT')}"></span></td></tr>
+                <tr><th>Total a cobrar</th><td class="total-cobro">S/ <span th:text="${#numbers.formatDecimal(montos.total, 1, 'COMMA', 2, 'POINT')}"></span></td></tr>
+                </tbody>
+            </table>
+            <p class="sub" style="margin-bottom:0">El precio del servicio incluye IGV.</p>
+        </div>
+
+        <div class="tarjeta">
+            <h2 style="margin-top:0">Comprobante y pago</h2>
+            <form class="formulario uno" method="post" th:action="@{/citas/{id}/cobrar(id=${cita.idCita})}" th:object="${cobro}">
+                <div class="campo">
+                    <label for="tipo">Tipo de comprobante</label>
+                    <select id="tipo" th:field="*{tipo}">
+                        <option value="BOLETA">Boleta (serie B001)</option>
+                        <option value="FACTURA">Factura (serie F001)</option>
+                    </select>
+                    <div class="error" th:if="${#fields.hasErrors('tipo')}" th:errors="*{tipo}"></div>
+                </div>
+                <div class="campo">
+                    <label for="docCliente" id="lblDoc">DNI del cliente (8 dígitos)</label>
+                    <input id="docCliente" type="text" th:field="*{docCliente}" maxlength="11" inputmode="numeric">
+                    <div class="error" th:if="${#fields.hasErrors('docCliente')}" th:errors="*{docCliente}"></div>
+                </div>
+                <div class="campo">
+                    <label for="nombreCliente" id="lblNombre">Nombre del cliente</label>
+                    <input id="nombreCliente" type="text" th:field="*{nombreCliente}" maxlength="150">
+                    <div class="error" th:if="${#fields.hasErrors('nombreCliente')}" th:errors="*{nombreCliente}"></div>
+                </div>
+                <div class="campo">
+                    <label for="direccionCliente" id="lblDir">Dirección fiscal (solo factura)</label>
+                    <input id="direccionCliente" type="text" th:field="*{direccionCliente}" maxlength="150">
+                    <div class="error" th:if="${#fields.hasErrors('direccionCliente')}" th:errors="*{direccionCliente}"></div>
+                </div>
+                <div class="campo">
+                    <label for="metodoPago">Medio de pago</label>
+                    <select id="metodoPago" th:field="*{metodoPago}">
+                        <option th:each="m : ${metodos}" th:value="${m}" th:text="${m}"></option>
+                    </select>
+                    <div class="error" th:if="${#fields.hasErrors('metodoPago')}" th:errors="*{metodoPago}"></div>
+                </div>
+                <div class="campo" id="bloqueEfectivo">
+                    <label for="montoRecibido">Monto recibido (S/)</label>
+                    <input id="montoRecibido" type="number" step="0.01" min="0" th:field="*{montoRecibido}">
+                    <div class="error" th:if="${#fields.hasErrors('montoRecibido')}" th:errors="*{montoRecibido}"></div>
+                    <p class="vuelto">Vuelto: <strong id="vuelto">S/ 0.00</strong></p>
+                </div>
+                <div class="acciones">
+                    <button class="btn principal" type="submit">Cobrar y emitir comprobante</button>
+                    <a class="btn" th:href="@{/citas}">Volver a citas</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+<script th:inline="javascript">
+    const total = /*[[${montos.total}]]*/ 0;
+    const $ = (id) => document.getElementById(id);
+    function actualizar() {
+        const factura = $('tipo').value === 'FACTURA';
+        $('lblDoc').textContent = factura ? 'RUC del cliente (11 dígitos)' : 'DNI del cliente (8 dígitos)';
+        $('lblNombre').textContent = factura ? 'Razón social' : 'Nombre del cliente';
+        $('lblDir').textContent = factura ? 'Dirección fiscal (obligatoria)' : 'Dirección fiscal (solo factura)';
+        $('docCliente').maxLength = factura ? 11 : 8;
+        const efectivo = $('metodoPago').value === 'EFECTIVO';
+        $('bloqueEfectivo').style.display = efectivo ? '' : 'none';
+        const recibido = parseFloat($('montoRecibido').value) || 0;
+        $('vuelto').textContent = 'S/ ' + Math.max(0, recibido - total).toFixed(2);
+    }
+    ['tipo', 'metodoPago'].forEach((id) => $(id).addEventListener('change', actualizar));
+    $('montoRecibido').addEventListener('input', actualizar);
+    actualizar();
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administrador - R.Q.R. Automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div th:replace="~{fragmentos :: barra('admin')}"></div>
+<main class="contenedor">
+    <h1>Panel del administrador</h1>
+    <p class="sub">Bienvenido, <span th:text="${session.usuarioSesion.nombreCompleto}">Admin</span>. Elige un módulo.</p>
+
+    <div class="rejilla">
+        <a class="tarjeta modulo" th:href="@{/usuarios}">
+            <span class="numero" th:text="${totalUsuarios}">0</span>
+            <strong>Usuarios</strong>
+            <span class="sub">Crear, editar, dar de baja y eliminar usuarios</span>
+        </a>
+        <a class="tarjeta modulo" th:href="@{/clientes}">
+            <span class="numero" th:text="${totalClientes}">0</span>
+            <strong>Clientes</strong>
+            <span class="sub">Clientes, ciudad y vehículos</span>
+        </a>
+        <a class="tarjeta modulo" th:href="@{/admin/servicios}">
+            <span class="numero" th:text="${totalServicios}">0</span>
+            <strong>Servicios</strong>
+            <span class="sub">Catálogo visible en el sitio web</span>
+        </a>
+        <a class="tarjeta modulo" th:href="@{/citas}">
+            <span class="numero" th:text="${totalCitas}">0</span>
+            <strong>Citas</strong>
+            <span class="sub">Cliente + vehículo + servicio</span>
+        </a>
+        <a class="tarjeta modulo" th:href="@{/admin/comprobantes}">
+            <span class="numero" th:text="${totalVentas}">0</span>
+            <strong>Ventas</strong>
+            <span class="sub" th:text="'Total vendido: S/ ' + ${#numbers.formatDecimal(totalVendido, 1, 'COMMA', 2, 'POINT')}">Comprobantes emitidos</span>
+        </a>
+        <a class="tarjeta modulo" th:href="@{/}">
+            <span class="numero">&#8599;</span>
+            <strong>Sitio web</strong>
+            <span class="sub">Ver la página pública</span>
+        </a>
+    </div>
+</main>
+</body>
+</html>

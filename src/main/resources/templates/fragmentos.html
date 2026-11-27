@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Barra de los módulos internos (administrador y cliente) -->
+<header class="barra" th:fragment="barra(activo)">
+    <a class="logo" th:href="@{/}"><img th:src="@{/img/logo-rqr.png}" alt="R.Q.R. Automotriz"></a>
+    <nav class="menu" th:if="${session.usuarioSesion != null}">
+        <th:block th:if="${session.usuarioSesion.perfil == 'ADMINISTRADOR'}">
+            <a th:href="@{/admin}" th:classappend="${activo == 'admin'} ? 'activo'">Inicio</a>
+            <a th:href="@{/usuarios}" th:classappend="${activo == 'usuarios'} ? 'activo'">Usuarios </a>
+            <a th:href="@{/clientes}" th:classappend="${activo == 'clientes'} ? 'activo'">Clientes </a>
+            <a th:href="@{/citas}" th:classappend="${activo == 'citas'} ? 'activo'">Citas </a>
+            <a th:href="@{/admin/servicios}" th:classappend="${activo == 'servicios'} ? 'activo'">Servicios </a>
+            <a th:href="@{/admin/comprobantes}" th:classappend="${activo == 'ventas'} ? 'activo'">Ventas</a>
+        </th:block>
+        <th:block th:if="${session.usuarioSesion.perfil == 'CLIENTE'}">
+            <a th:href="@{/portal}" th:classappend="${activo == 'portal'} ? 'activo'">Mi portal</a>
+            <a th:href="@{/portal/agendar}" th:classappend="${activo == 'agendar'} ? 'activo'">Agendar cita</a>
+        </th:block>
+        <a th:href="@{/}">Sitio web</a>
+        <span class="quien" th:text="${session.usuarioSesion.nombreCompleto}">Usuario</span>
+        <form class="en-linea" method="post" th:action="@{/logout}">
+            <button class="btn chico" type="submit">Cerrar sesión</button>
+        </form>
+    </nav>
+</header>
+
+
+<header class="header" role="banner" th:fragment="navPublico(activo)">
+    <nav class="nav" aria-label="Navegación principal">
+        <a th:href="@{/}" class="nav-logo"><img th:src="@{/img/logo-rqr.png}" alt="R.Q.R. Automotriz"></a>
+        <button class="hamburger" type="button" aria-label="Abrir menú"
+                onclick="document.getElementById('navMenu').classList.toggle('open')">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a th:href="@{/}" class="nav-link" th:classappend="${activo == 'inicio'} ? 'active'">Inicio</a></li>
+            <li><a th:href="@{/nosotros}" class="nav-link" th:classappend="${activo == 'nosotros'} ? 'active'">Nosotros</a></li>
+            <li><a th:href="@{/servicios}" class="nav-link" th:classappend="${activo == 'servicios'} ? 'active'">Servicios</a></li>
+            <li><a th:href="@{/galeria}" class="nav-link" th:classappend="${activo == 'galeria'} ? 'active'">Galería</a></li>
+            <li><a th:href="@{/portal/agendar}" class="nav-link">Agendar Cita</a></li>
+            <li th:if="${session.usuarioSesion == null}">
+                <a th:href="@{/login}" class="nav-link nav-cta btn btn-primary">Mi Cuenta</a>
+            </li>
+            <li th:if="${session.usuarioSesion != null}">
+                <a th:href="${session.usuarioSesion.perfil == 'ADMINISTRADOR'} ? @{/admin} : @{/portal}"
+                   class="nav-link nav-cta btn btn-primary">Mi panel</a>
+            </li>
+            <li th:if="${session.usuarioSesion != null}">
+                <form method="post" th:action="@{/logout}"><button type="submit" class="nav-link btn-salir">Cerrar sesión</button></form>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<footer class="site-footer-full" th:fragment="piePublico">
+    <div class="footer-grid">
+        <div>
+            <h4>R.Q.R. Automotriz</h4>
+            <p>Técnicos en detalle automotriz con más de 14 años de experiencia en Lima, Perú. Pulido de lunas, reparación de quiñes y desabollado PDR.</p>
+        </div>
+        <div>
+            <h4>Servicios</h4>
+            <ul>
+                <li><a th:href="@{/servicios}">Pulido de lunas</a></li>
+                <li><a th:href="@{/servicios}">Reparación de quiñes</a></li>
+                <li><a th:href="@{/servicios}">Desabollado PDR</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Contacto</h4>
+            <ul>
+                <li>Lima, Perú</li>
+                <li>WhatsApp: +51 930 362 939</li>
+                <li><a th:href="@{/portal/agendar}">Agendar una cita</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 R.Q.R. Automotriz — Técnicos en Detalle Automotriz, Lima, Perú</div>
+</footer>
+</body>
+</html>

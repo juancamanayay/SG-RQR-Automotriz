@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Usuario - R.Q.R. Automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div th:replace="~{fragmentos :: barra('usuarios')}"></div>
+<main class="contenedor">
+    <h1 th:text="${usuarioForm.idUsuario == null} ? 'Registrar nuevo usuario' : 'Editar usuario'">Usuario</h1>
+    <p class="sub">El DNI y el usuario no pueden repetirse. La clave se guarda cifrada.</p>
+
+    <div class="tarjeta">
+        <form class="formulario" method="post" th:action="@{/usuarios}" th:object="${usuarioForm}">
+            <input type="hidden" th:field="*{idUsuario}">
+
+            <div class="campo">
+                <label for="dni">DNI</label>
+                <input id="dni" type="text" th:field="*{dni}" maxlength="8" inputmode="numeric">
+                <div class="error" th:if="${#fields.hasErrors('dni')}" th:errors="*{dni}"></div>
+            </div>
+            <div class="campo">
+                <label for="usuario">Usuario</label>
+                <input id="usuario" type="text" th:field="*{usuario}" maxlength="30">
+                <div class="error" th:if="${#fields.hasErrors('usuario')}" th:errors="*{usuario}"></div>
+            </div>
+            <div class="campo">
+                <label for="nombres">Nombres</label>
+                <input id="nombres" type="text" th:field="*{nombres}" maxlength="80">
+                <div class="error" th:if="${#fields.hasErrors('nombres')}" th:errors="*{nombres}"></div>
+            </div>
+            <div class="campo">
+                <label for="apellidos">Apellidos</label>
+                <input id="apellidos" type="text" th:field="*{apellidos}" maxlength="80">
+                <div class="error" th:if="${#fields.hasErrors('apellidos')}" th:errors="*{apellidos}"></div>
+            </div>
+            <div class="campo">
+                <label for="clave" th:text="${usuarioForm.idUsuario == null} ? 'Clave' : 'Nueva clave (déjala vacía para no cambiarla)'">Clave</label>
+                <input id="clave" type="password" th:field="*{clave}" maxlength="50">
+                <div class="error" th:if="${#fields.hasErrors('clave')}" th:errors="*{clave}"></div>
+            </div>
+            <div class="campo">
+                <label for="perfil">Perfil</label>
+                <select id="perfil" th:field="*{perfil}">
+                    <option th:each="p : ${perfiles}" th:value="${p}" th:text="${p}"></option>
+                </select>
+                <div class="error" th:if="${#fields.hasErrors('perfil')}" th:errors="*{perfil}"></div>
+            </div>
+            <div class="campo">
+                <label for="estado">Estado</label>
+                <select id="estado" th:field="*{estado}">
+                    <option th:each="e : ${estados}" th:value="${e}" th:text="${e}"></option>
+                </select>
+                <div class="error" th:if="${#fields.hasErrors('estado')}" th:errors="*{estado}"></div>
+            </div>
+
+            <div class="acciones">
+                <button class="btn principal" type="submit">Guardar</button>
+                <a class="btn" th:href="@{/usuarios}">Volver a la lista</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>

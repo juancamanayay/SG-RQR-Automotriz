@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Servicio - R.Q.R. Automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div th:replace="~{fragmentos :: barra('servicios')}"></div>
+<main class="contenedor">
+    <h1 th:text="${servicio.idServicio == null} ? 'Registrar nuevo servicio' : 'Editar servicio'">Servicio</h1>
+    <p class="sub">Los cambios se reflejan de inmediato en el sitio web público y en el formulario de citas.</p>
+    <div class="tarjeta">
+        <form class="formulario" method="post" th:action="@{/admin/servicios}" th:object="${servicio}">
+            <input type="hidden" th:field="*{idServicio}">
+            <div class="campo">
+                <label for="nombre">Nombre</label>
+                <input id="nombre" type="text" th:field="*{nombre}" maxlength="100">
+                <div class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
+            </div>
+            <div class="campo">
+                <label for="descripcion">Descripción</label>
+                <input id="descripcion" type="text" th:field="*{descripcion}" maxlength="255">
+                <div class="error" th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}"></div>
+            </div>
+            <div class="campo">
+                <label for="precio">Precio referencial (S/)</label>
+                <input id="precio" type="number" step="0.01" min="0" th:field="*{precio}">
+                <div class="error" th:if="${#fields.hasErrors('precio')}" th:errors="*{precio}"></div>
+            </div>
+            <div class="campo">
+                <label for="duracionMin">Duración (minutos)</label>
+                <input id="duracionMin" type="number" min="1" th:field="*{duracionMin}">
+                <div class="error" th:if="${#fields.hasErrors('duracionMin')}" th:errors="*{duracionMin}"></div>
+            </div>
+            <div class="acciones">
+                <button class="btn principal" type="submit">Guardar</button>
+                <a class="btn" th:href="@{/admin/servicios}">Volver a la lista</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>

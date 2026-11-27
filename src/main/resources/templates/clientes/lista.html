@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clientes - R.Q.R. Automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div th:replace="~{fragmentos :: barra('clientes')}"></div>
+<main class="contenedor">
+    <div class="cabecera">
+        <div>
+            <h1>Clientes</h1>
+            <p class="sub" style="margin:0">Crear, listar, editar y eliminar clientes</p>
+        </div>
+        <div class="barra-acc">
+            <a class="btn" th:href="@{/admin}">Volver al panel</a>
+            <a class="btn principal" th:href="@{/clientes/nuevo}">+ Nuevo cliente</a>
+        </div>
+    </div>
+
+    <div class="alerta ok" th:if="${mensaje}" th:text="${mensaje}"></div>
+    <div class="alerta mal" th:if="${error}" th:text="${error}"></div>
+
+    <div class="tarjeta">
+        <table>
+            <thead>
+            <tr><th>ID</th><th>Nombre</th><th>Teléfono</th><th>Correo</th><th>Ciudad</th><th>Vehículos</th><th>Acciones</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="c : ${clientes}">
+                <td th:text="${c.idCliente}"></td>
+                <td th:text="${c.nombre}"></td>
+                <td th:text="${c.telefono}"></td>
+                <td th:text="${c.email}"></td>
+                <td th:text="${c.ciudad?.nombre}"></td>
+                <td>
+                    <span th:each="v, it : ${c.vehiculos}" th:text="${v.placa + (it.last ? '' : ', ')}"></span>
+                </td>
+                <td>
+                    <a class="btn chico" th:href="@{/clientes/{id}/editar(id=${c.idCliente})}">Editar</a>
+                    <form class="en-linea" method="post" th:action="@{/clientes/{id}/eliminar(id=${c.idCliente})}"
+                          onsubmit="return confirm('¿Eliminar a este cliente?');">
+                        <button class="btn chico peligro" type="submit">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(clientes)}"><td class="vacio" colspan="7">Aún no hay clientes registrados.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

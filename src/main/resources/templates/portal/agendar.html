@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agendar cita - R.Q.R. Automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div th:replace="~{fragmentos :: barra('agendar')}"></div>
+<main class="contenedor">
+    <h1>Agendar una cita</h1>
+    <p class="sub">Elige tu vehículo, el servicio y la fecha. La cita queda PENDIENTE hasta que el taller la confirme.</p>
+
+    <div class="alerta mal" th:if="${#lists.isEmpty(misVehiculos)}">
+        Primero registra tu vehículo en <a th:href="@{/portal}">Mi portal</a>.
+    </div>
+
+    <div class="tarjeta">
+        <form class="formulario" method="post" th:action="@{/portal/agendar}" th:object="${pedido}">
+            <div class="campo">
+                <label for="idVehiculo">Vehículo</label>
+                <select id="idVehiculo" th:field="*{idVehiculo}">
+                    <option value="">-- Selecciona --</option>
+                    <option th:each="v : ${misVehiculos}" th:value="${v.idVehiculo}" th:text="${v.descripcion}"></option>
+                </select>
+                <div class="error" th:if="${#fields.hasErrors('idVehiculo')}" th:errors="*{idVehiculo}"></div>
+            </div>
+            <div class="campo">
+                <label for="idServicio">Servicio</label>
+                <select id="idServicio" th:field="*{idServicio}">
+                    <option value="">-- Selecciona --</option>
+                    <option th:each="s : ${listaServicios}" th:value="${s.idServicio}" th:text="${s.nombre}"></option>
+                </select>
+                <div class="error" th:if="${#fields.hasErrors('idServicio')}" th:errors="*{idServicio}"></div>
+            </div>
+            <div class="campo">
+                <label for="fecha">Fecha</label>
+                <input id="fecha" type="date" th:field="*{fecha}" th:attr="min=${hoy}">
+                <div class="error" th:if="${#fields.hasErrors('fecha')}" th:errors="*{fecha}"></div>
+            </div>
+            <div class="campo">
+                <label for="hora">Hora</label>
+                <input id="hora" type="time" th:field="*{hora}">
+                <div class="error" th:if="${#fields.hasErrors('hora')}" th:errors="*{hora}"></div>
+            </div>
+            <div class="acciones">
+                <button class="btn principal" type="submit">Solicitar cita</button>
+                <a class="btn" th:href="@{/portal}">Volver a mi portal</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>

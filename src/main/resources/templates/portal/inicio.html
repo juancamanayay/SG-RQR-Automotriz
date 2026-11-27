@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mi portal - R.Q.R. Automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div th:replace="~{fragmentos :: barra('portal')}"></div>
+<main class="contenedor">
+    <div class="cabecera">
+        <div>
+            <h1>Hola, <span th:text="${datos.nombres}">Cliente</span></h1>
+            <p class="sub" style="margin:0">Tu portal de cliente: vehículos, citas y servicios.</p>
+        </div>
+        <a class="btn principal" th:href="@{/portal/agendar}">+ Agendar cita</a>
+    </div>
+
+    <div class="alerta ok" th:if="${mensaje}" th:text="${mensaje}"></div>
+    <div class="alerta mal" th:if="${error}" th:text="${error}"></div>
+    <div class="alerta mal" th:if="${sinFicha}">Tu cuenta no tiene una ficha de cliente asociada. Comunícate con el administrador.</div>
+
+    <div class="tarjeta">
+        <table>
+            <tbody>
+            <tr><th>Nombre completo</th><td th:text="${datos.nombreCompleto}"></td></tr>
+            <tr><th>DNI</th><td th:text="${datos.dni}"></td></tr>
+            <tr><th>Usuario</th><td th:text="${datos.usuario}"></td></tr>
+            <tr><th>Ciudad</th><td th:text="${datos.cliente?.ciudad?.nombre} ?: 'Sin registrar'"></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="seccion">
+        <h2>Mis vehículos</h2>
+        <div class="tarjeta">
+            <table>
+                <thead><tr><th>Placa</th><th>Marca</th><th>Modelo</th><th>Acciones</th></tr></thead>
+                <tbody>
+                <tr th:each="v : ${misVehiculos}">
+                    <td th:text="${v.placa}"></td>
+                    <td th:text="${v.marca}"></td>
+                    <td th:text="${v.modelo}"></td>
+                    <td>
+                        <form class="en-linea" method="post" th:action="@{/portal/vehiculos/{id}/eliminar(id=${v.idVehiculo})}"
+                              onsubmit="return confirm('¿Eliminar este vehículo?');">
+                            <button class="btn chico peligro" type="submit">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(misVehiculos)}"><td class="vacio" colspan="4">Aún no registraste vehículos. Agrega uno para poder agendar una cita.</td></tr>
+                </tbody>
+            </table>
+            <form class="fila-veh" method="post" th:action="@{/portal/vehiculos}">
+                <div class="campo"><label for="placa">Placa</label><input id="placa" name="placa" maxlength="10" required></div>
+                <div class="campo"><label for="marca">Marca</label><input id="marca" name="marca" maxlength="50"></div>
+                <div class="campo"><label for="modelo">Modelo</label><input id="modelo" name="modelo" maxlength="50"></div>
+                <button class="btn principal" type="submit">+ Agregar vehículo</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="seccion">
+        <h2>Mis citas</h2>
+        <div class="tarjeta">
+            <table>
+                <thead>
+                <tr><th>Vehículo</th><th>Servicio</th><th>Fecha</th><th>Hora</th><th>Estado</th><th>Acciones</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="c : ${misCitas}">
+                    <td th:text="${c.vehiculo.descripcion}"></td>
+                    <td th:text="${c.servicio.nombre}"></td>
+                    <td th:text="${#temporals.format(c.fecha, 'dd/MM/yyyy')}"></td>
+                    <td th:text="${#temporals.format(c.hora, 'HH:mm')}"></td>
+                    <td><span class="estado" th:classappend="${c.estado}" th:text="${c.estado}"></span></td>
+                    <td>
+                        <th:block th:if="${c.estado == 'ENTREGADA'}">
+                            <a class="btn chico" th:href="@{/portal/citas/{id}/comprobante(id=${c.idCita})}">Ver comprobante</a>
+                            <a class="btn chico" th:href="@{/portal/citas/{id}/comprobante/pdf(id=${c.idCita})}" target="_blank">PDF</a>
+                        </th:block>
+                        <form class="en-linea" method="post" th:if="${c.estado == 'PENDIENTE' or c.estado == 'CONFIRMADA'}"
+                              th:action="@{/portal/citas/{id}/cancelar(id=${c.idCita})}"
+                              onsubmit="return confirm('¿Cancelar esta cita?');">
+                            <button class="btn chico peligro" type="submit">Cancelar</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(misCitas)}"><td class="vacio" colspan="6">Aún no tienes citas registradas.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>

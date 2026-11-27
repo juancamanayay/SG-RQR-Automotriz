@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Usuarios - R.Q.R. Automotriz</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div th:replace="~{fragmentos :: barra('usuarios')}"></div>
+<main class="contenedor">
+    <div class="cabecera">
+        <div>
+            <h1>Usuarios</h1>
+            <p class="sub" style="margin:0">Crear, listar, editar, dar de baja y eliminar usuarios</p>
+        </div>
+        <div class="barra-acc">
+            <a class="btn" th:href="@{/admin}">Volver al panel</a>
+            <a class="btn principal" th:href="@{/usuarios/nuevo}">+ Nuevo usuario</a>
+        </div>
+    </div>
+
+    <div class="alerta ok" th:if="${mensaje}" th:text="${mensaje}"></div>
+    <div class="alerta mal" th:if="${error}" th:text="${error}"></div>
+
+    <div class="tarjeta">
+        <table>
+            <thead>
+            <tr><th>ID</th><th>DNI</th><th>Nombre completo</th><th>Usuario</th><th>Perfil</th><th>Estado</th><th>Acciones</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="u : ${usuarios}">
+                <td th:text="${u.idUsuario}"></td>
+                <td th:text="${u.dni}"></td>
+                <td th:text="${u.nombreCompleto}"></td>
+                <td th:text="${u.usuario}"></td>
+                <td th:text="${u.perfil}"></td>
+                <td><span class="estado" th:classappend="${u.estado}" th:text="${u.estado}"></span></td>
+                <td>
+                    <a class="btn chico" th:href="@{/usuarios/{id}/editar(id=${u.idUsuario})}">Editar</a>
+                    <th:block th:if="${u.idUsuario != actualId}">
+                        <form class="en-linea" method="post" th:if="${u.activo}"
+                              th:action="@{/usuarios/{id}/baja(id=${u.idUsuario})}"
+                              onsubmit="return confirm('¿Dar de baja a este usuario? Ya no podrá ingresar.');">
+                            <button class="btn chico aviso" type="submit">Dar de baja</button>
+                        </form>
+                        <form class="en-linea" method="post" th:unless="${u.activo}"
+                              th:action="@{/usuarios/{id}/alta(id=${u.idUsuario})}">
+                            <button class="btn chico" type="submit">Reactivar</button>
+                        </form>
+                        <form class="en-linea" method="post" th:action="@{/usuarios/{id}/eliminar(id=${u.idUsuario})}"
+                              onsubmit="return confirm('¿Eliminar definitivamente a este usuario?');">
+                            <button class="btn chico peligro" type="submit">Eliminar</button>
+                        </form>
+                    </th:block>
+                    <span class="sub" th:if="${u.idUsuario == actualId}">(tú)</span>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(usuarios)}"><td class="vacio" colspan="7">Aún no hay usuarios registrados.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>
